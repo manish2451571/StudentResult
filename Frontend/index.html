@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Result Management</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="logo"><i class="fas fa-graduation-cap"></i> Result Manager</div>
+  </header>
+
+  <div class="main-grid">
+    <!-- ADD STUDENT -->
+    <div class="card">
+      <h3>Add Student</h3>
+      <div id="s-alert" class="alert hidden"></div>
+      <form id="student-form">
+        <div class="form-group"><label>Full Name</label>
+          <input type="text" id="s-name" placeholder="Student name" required/></div>
+        <div class="form-group"><label>Roll Number</label>
+          <input type="text" id="s-roll" placeholder="e.g. CS-101" required/></div>
+        <div class="form-group"><label>Class</label>
+          <input type="text" id="s-class" placeholder="e.g. Grade 10" required/></div>
+        <button type="submit" class="btn-primary">Add Student</button>
+      </form>
+    </div>
+
+    <!-- STUDENTS LIST -->
+    <div class="card">
+      <div class="list-header">
+        <h3>Students</h3>
+        <input type="text" id="search-s" placeholder="Search..."/>
+      </div>
+      <div id="students-list"></div>
+    </div>
+  </div>
+
+  <!-- RESULT PANEL -->
+  <div class="card hidden" id="result-panel">
+    <div class="result-header">
+      <div>
+        <h3 id="r-student-name">Student Name</h3>
+        <p id="r-student-info" style="color:var(--dim);font-size:0.85rem"></p>
+      </div>
+      <div class="grade-badge" id="r-grade">-</div>
+    </div>
+
+    <div class="result-stats">
+      <div class="rs-box"><span id="r-total">0</span><p>Total Marks</p></div>
+      <div class="rs-box"><span id="r-pct">0%</span><p>Percentage</p></div>
+      <div class="rs-box"><span id="r-subjects">0</span><p>Subjects</p></div>
+    </div>
+
+    <div class="add-result-row">
+      <input type="text" id="r-subject" placeholder="Subject"/>
+      <input type="number" id="r-marks" placeholder="Marks" min="0"/>
+      <input type="number" id="r-total-marks" placeholder="Out of" value="100" min="1"/>
+      <button onclick="addResult()" class="btn-primary" style="white-space:nowrap">Add Mark</button>
+    </div>
+
+    <table id="results-table">
+      <thead><tr><th>Subject</th><th>Marks</th><th>Out of</th><th>%</th><th>Grade</th><th></th></tr></thead>
+      <tbody id="results-body"></tbody>
+    </table>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
